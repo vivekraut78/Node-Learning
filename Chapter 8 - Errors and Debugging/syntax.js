@@ -1,6 +1,6 @@
 const testingSyntax=()=>
 {
-    console.log('I am inside testing syntax ');
-}
-
+    console.log('I am inside testing Syntax');
+    
+};
 module.exports=testingSyntax;
