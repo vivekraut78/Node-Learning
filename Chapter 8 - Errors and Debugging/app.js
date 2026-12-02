@@ -1,11 +1,12 @@
 const http=require('http');
 const testingSyntax=require('./syntax')
+const runtime=require('./runtime');
 
 const server=http.createServer((req,res)=>
 {
     console.log(req.url,req.method);
-    testingSyntax(); 
-    
+    //testingSyntax(); 
+    runtime();
 });
 
 server.listen(3000,()=>{
