@@ -6,8 +6,6 @@ const Logical=require('./Logical');
 const server=http.createServer((req,res)=>
 {
     console.log(req.url,req.method);
-    //testingSyntax(); 
-    //runtime();
     Logical();
 });
 
