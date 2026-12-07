@@ -19,12 +19,13 @@ app.use((req, res, next) =>
 //     return res.send("<h1>Welcome to Express.js</h1>");
 // });
 
-app.get('/', (req, res) => 
+app.get('/', (req, res, next) => 
 {
     console.log("Handling / for GET ",req.url,req.method);
-    res.send(`<h1>Welcome to Express.js</h1>`);
+    res.send("<h1>Welcome to Express.js</h1>");
 });
-app.get('/contact-us', (req, res) => 
+
+app.get('/contact-us', (req, res, next) => 
 {
     console.log("Handling /contact-us for GET ",req.url,req.method);
     res.send
@@ -33,15 +34,15 @@ app.get('/contact-us', (req, res) =>
         <form action="/contact-us" method="POST">
             <input type="text" name="name" placeholder="Enter your name" />
             <input type="email" name="email" placeholder="Enter your email" />
-            <input type="submit">Submit</input>
+            <input type="submit"></input>
         </form>
     `);
 });
 
-app.post('/contact-us', (req, res) => 
+app.post('/contact-us', (req, res, next) => 
 {
     console.log("Handling /contact-us for POST ",req.url,req.method);
-    res.send(`<h1>Thank you for submitting your details</h1>`);
+    res.send(`<h1>We will contact you shortly</h1>`);
 });
 
 
