@@ -10,7 +10,12 @@ const app=express();
 
 app.use(express.urlencoded());
 app.use(userRouter);
-app.use(hostRouter)
+app.use("/host",hostRouter)
+
+app.use((req,res)=>
+{
+    res.status(404).send(`<h1>Your page was not found on airbnb</h1>`)
+});
 
 app.listen(3000,()=>
 {
