@@ -14,12 +14,12 @@ hostRouter.get("/add-home",(req,res,next)=>
     `);
 });
 
-hostRouter.post("/host/add-home",(req,res,next)=>{
+hostRouter.post("/add-home",(req,res,next)=>{
     console.log(req.body);
     res.send
     (`
         <h1>Home Registered Successfully</h1>
-            <a href="/">Go to home</a>
+            <a href="/user">Go to home</a>
     `);
 });
 
