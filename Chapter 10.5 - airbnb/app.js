@@ -8,8 +8,8 @@ const hostRouter = require("./routes/hostRouter");
 const app=express();
 
 app.use(express.urlencoded());
-app.use("/user",userRouter);
-app.use("/host",hostRouter)
+app.use(userRouter);
+app.use(hostRouter);
 
 app.use((req,res)=>
 {
