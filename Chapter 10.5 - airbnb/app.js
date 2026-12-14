@@ -7,6 +7,7 @@ const express=require("express");
 //Local module
 const userRouter=require('./routes/userRouter');
 const hostRouter = require("./routes/hostRouter");
+const rootDir=require("./utils/pathUtils");
 
 const app=express();
 
