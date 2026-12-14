@@ -11,8 +11,13 @@ const hostRouter = require("./routes/hostRouter");
 const app=express();
 
 app.use(express.urlencoded());
-app.use(userRouter);
-app.use(hostRouter);
+app.use("/user",userRouter);
+app.use("/host",hostRouter);
+
+app.get("/",(req,res)=>
+{
+    res.redirect("/user");
+});
 
 app.use((req,res)=>
 {
