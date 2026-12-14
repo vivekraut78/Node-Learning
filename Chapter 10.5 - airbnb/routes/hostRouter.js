@@ -1,26 +1,19 @@
+//Core Modules
+const path=require("path");
+
 //External Module
 const express = require("express");
 const hostRouter=express.Router();
 
 hostRouter.get("/add-home",(req,res,next)=>
 {
-    res.send
-    (`
-        <h1>Register your home here</h1>
-        <form action="/host/add-home" method="POST">
-            <input type="text" name="name" placeholder="Enter your name" required>
-            <input type="submit">
-        </form>    
-    `);
+    res.sendFile(path.join(__dirname,"../views/add-home.html"));
 });
 
-hostRouter.post("/add-home",(req,res,next)=>{
+hostRouter.post("/add-home",(req,res,next)=>
+{   
+    res.sendFile(__dirname,"../views/homeAdded.html");
     console.log(req.body);
-    res.send
-    (`
-        <h1>Home Registered Successfully</h1>
-            <a href="/user">Go to home</a>
-    `);
 });
 
 module.exports=hostRouter; 
