@@ -1,26 +1,13 @@
 const express = require('express');
 const app = express();
+const homeRouter = require('./routes/homeRouter');
+const contactRouter = require('./routes/contactRouter');
 
-app.get('/', (req, res, next) => 
-{
-    console.log("Handling / for GET ",req.url,req.method);
-    res.send();
-});
+app.use(express.urlencoded({extended:false}));
 
-app.get('/contact-us', (req, res, next) => 
-{
-    console.log("Handling /contact-us for GET ",req.url,req.method);
-    res.send
-    (`
-        
-    `);
-});
 
-app.post('/contact-us', (req, res, next) => 
-{
-    console.log("Handling /contact-us for POST ",req.url,req.method);
-    res.send(``);
-});
+app.use(homeRouter);
+app.use("/contact-us",contactRouter);
 
 
 
