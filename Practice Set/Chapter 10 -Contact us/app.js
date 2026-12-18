@@ -1,3 +1,8 @@
+//Core module
+const path = require('path');
+
+//Local module
+const rootdir = require('./utils/pathUtils');
 const express = require('express');
 const app = express();
 const homeRouter = require('./routes/homeRouter');
@@ -7,9 +12,12 @@ app.use(express.urlencoded({extended:false}));
 
 
 app.use(homeRouter);
-app.use("/contact-us",contactRouter);
+app.use(contactRouter);
 
-
+app.use((req, res, next) =>
+{
+    res.status(404).sendFile(path.join(rootdir,'views','404.html'));
+});
 
 app.listen(3000, () => 
 {
