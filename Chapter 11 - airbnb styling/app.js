@@ -15,6 +15,10 @@ app.use(express.urlencoded());
 app.use("/user",userRouter);
 app.use("/host",hostRouter);
 
+
+//Serving static files  /Add this to make CSS file available to the browser. This is the only way to serve static files in express.
+app.use(express.static(path.join(rootDir,"public")));
+
 app.get("/",(req,res)=>
 {
     res.redirect("/user");
