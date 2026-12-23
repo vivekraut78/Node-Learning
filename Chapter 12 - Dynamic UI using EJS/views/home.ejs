@@ -14,7 +14,14 @@
         </nav>
     </header>
     <main class="page-content">
-        <h1>Welcome to Airbnb</h1>
+        <h1>Here are our registered homes:</h1>
+        <ul>
+            <% registeredHomes.forEach((home)=>
+            { %>
+                <%= home.houseName %>
+            <% })%>
+            <li></li>
+        </ul>
     </main>
 </body>
 </html>

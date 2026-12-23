@@ -6,13 +6,12 @@ const express = require("express");
 const userRouter=express.Router();
 
 //Locale Module
-const rootDir=require("../utils/pathUtils");
 const { registeredHomes } = require("./hostRouter");
 
 userRouter.get("/",(req,res,next)=>
 {
     console.log(registeredHomes);
-    res.sendFile(path.join(rootDir,"views","home.html"));
+    res.render("home",{registeredHomes:registeredHomes});
 });
 
 module.exports= userRouter;
