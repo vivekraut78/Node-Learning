@@ -14,13 +14,13 @@
         </nav>
     </header>
     <main class="page-content">
-        <h1>Here are our registered homes:</h1>
-        <ul>
-            <% registeredHomes.forEach((home)=>
-            { %>
-                <%= home.houseName %>
-            <% })%>
-            <li></li>
+        <h2 class="mb-6 text-2xl font-bold text-[#ef4d58]">Here are our registered homes:</h2>
+        <ul class="mx-auto grid max-w-3xl list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+            <% registeredHomes.forEach((home) => { %>
+                <li class="rounded-md border border-gray-200 bg-white px-5 py-4 text-center text-base font-semibold text-gray-700 shadow-sm">
+                    <%= home.houseName %>
+                </li>
+            <% }) %>
         </ul>
     </main>
 </body>
