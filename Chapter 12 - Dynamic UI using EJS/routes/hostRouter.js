@@ -10,7 +10,7 @@ const rootDir=require("../utils/pathUtils");
 
 hostRouter.get("/add-home",(req,res,next)=>
 {
-    res.sendFile(path.join(rootDir,"views","addHome.html"));
+    res.render("addHome" , {pageTitle:'Add home to Airbnb'});
 });
 
 const registeredHomes=[]
@@ -18,7 +18,7 @@ const registeredHomes=[]
 hostRouter.post("/add-home",(req,res,next)=>{   
     console.log("Home registeration successful for :",req.body,req.body.houseName);
     registeredHomes.push(req.body);
-    res.sendFile(path.join(rootDir,"views","homeAdded.html"));
+    res.render("homeAdded", {pageTitle:'Home Added Successfully'});
 });
 
 exports.hostRouter=hostRouter;

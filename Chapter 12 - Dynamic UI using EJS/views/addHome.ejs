@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+  <body>
+    <%- include('partials/nav') %>
+    <main class="page-content">
+      <section class="form-panel">
+        <h1 class="form-title">Register Your Home Here:</h1>
+        <form class="home-form" action="/host/add-home" method="POST">
+          <input type="text" name="houseName" placeholder="Enter your house name" required />
+          <input class="submit-button" type="submit" value="Submit" />
+        </form>
+      </section>
+    </main>
+  </body>
+
