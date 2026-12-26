@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/nav') %>
+  <main class="page-content">
+    <section class="form-panel">
+      <h1 class="form-title">Register Your Home Here:</h1>
+      <form class="home-form" action="/host/add-home" method="POST">
+
+        <input
+          type="text"
+          name="houseName"
+          placeholder="Enter your house name"
+          required
+
+          />
+
+        <input
+          type="text"
+          name="price"
+          placeholder="Price per night"
+          required
+        />
+
+        <input
+          type="text"
+          name="location"
+          placeholder="Location"
+          required
+        />
+
+        <input
+          type="text"
+          name="rating"
+          placeholder="Rating"
+          required
+        />
+        
+        <input
+          type="text"
+          name="photoUrl"
+          placeholder="Enter photo URL"
+          required
+        />
+
+        <input class="submit-button" type="submit" value="Submit" />
+      </form>
+    </section>
+  </main>
+</body>
