@@ -8,10 +8,7 @@ const hostRouter=express.Router();
 //Locale Module
 const rootDir=require("../utils/pathUtils");
 
-hostRouter.get("/add-home",(req,res,next)=>
-{
-    res.render("addHome" , {pageTitle:'Add home to Airbnb'});
-});
+hostRouter.get("/add-home");
 
 const registeredHomes=[]
 
