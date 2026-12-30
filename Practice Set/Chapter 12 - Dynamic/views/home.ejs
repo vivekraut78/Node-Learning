@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+<body>
+    <%- include('partials/nav') %>
+    <main class="page-content">
+        <h2 class="mb-6 text-2xl font-bold text-[#ef4d58]">Here are our registered homes:</h2>
+        <ul class="mx-auto grid max-w-5xl list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            <% registeredHomes.forEach((home) => { %>
+                <li class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                    <div class="h-48 bg-gray-100">
+                        <img
+                            src="<%= home.photoUrl %>"
+                            alt="<%= home.houseName %>"
+                            class="h-full w-full object-cover"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='/home-placeholder.svg'"
+                        />
+                    </div>
+
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="text-lg font-bold text-gray-900"><%= home.houseName %></h3>
+                            <span class="flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-sm font-semibold text-amber-700">
+                                <span aria-hidden="true">★</span>
+                                <%= home.rating %>
+                            </span>
+                        </div>
+
+                        <p class="mt-2 flex items-center gap-2 text-sm text-gray-500">
+                            <span aria-hidden="true">📍</span>
+                            <%= home.location %>
+                        </p>
+
+                        <p class="mt-4 text-xl font-bold text-[#ef4d58]">
+                            ₹<%= home.price %>
+                            <span class="text-sm font-normal text-gray-500">/ night</span>
+                        </p>
+                    </div>
+                </li>
+            <% }) %>
+        </ul>
+    </main>
+</body>
+</html>
