@@ -7,16 +7,9 @@ const hostRouter=express.Router();
 
 //Locale Module
 const rootDir=require("../utils/pathUtils");
+const homesController= require("../controllers/home");
 
-hostRouter.get("/add-home");
-
-const registeredHomes=[]
-
-hostRouter.post("/add-home",(req,res,next)=>{   
-    console.log("Home registeration successful for :",req.body);
-    registeredHomes.push(req.body);
-    res.render("homeAdded", {pageTitle:'Home Added Successfully'});
-});
+hostRouter.get("/add-home",homesController.getAddHome);
+hostRouter.post("/add-home",homesController.postAddHome);
 
 exports.hostRouter=hostRouter;
-exports.registeredHomes=registeredHomes;
