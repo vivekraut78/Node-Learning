@@ -8,20 +8,15 @@ exports.getAddHome = (req, res, next) =>
 exports.postAddHome = (req, res, next) => 
 {
   console.log("Home registeration successful for :", req.body);
+  const {houseName,price,location,rating,photoUrl} = req.body;
 
-  const home=new Home(req.body.houseName, req.body.price, req.body.location, 
-  req.body.rating,req.body.photoUrl);
-  
-  registeredHomes.push(req.body);
+  const home=new Home(houseName,price,location,rating,photoUrl);
   res.render("homeAdded", { pageTitle: "Home Added Successfully" });
 };
 
 exports.getHome=(req,res,next)=>
 {
-    console.log(registeredHomes);
-    res.render("home",{registeredHomes:registeredHomes , pageTitle: ' Airbnb Home'});
+  const registeredHomes =Home.fetchAll();
+  console.log(registeredHomes);
+  res.render("home",{registeredHomes:registeredHomes , pageTitle: ' Airbnb Home'});
 }
-
-
-
-exports.registeredHomes = registeredHomes;

@@ -15,4 +15,9 @@ module.exports=class Home
     {
         registeredHomes.push(this);
     }
+
+    static fetchAll()
+    {
+        return registeredHomes;
+    }
 }
