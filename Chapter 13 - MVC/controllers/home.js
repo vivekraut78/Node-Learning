@@ -11,6 +11,7 @@ exports.postAddHome = (req, res, next) =>
   const {houseName,price,location,rating,photoUrl} = req.body;
 
   const home=new Home(houseName,price,location,rating,photoUrl);
+  home.save();
   res.render("homeAdded", { pageTitle: "Home Added Successfully" });
 };
 
