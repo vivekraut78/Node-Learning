@@ -2,7 +2,7 @@ const fs=require('fs');
 const path=require('path');
 const rootDir=require('../utils/pathUtils');
 
-const registeredHomes = [];
+let registeredHomes = [];
 
 module.exports=class Home
 {
@@ -15,18 +15,39 @@ module.exports=class Home
         this.photoUrl=photoUrl;
     }
 
-    save()
+    save() 
     {
-        registeredHomes.push(this);
-        const homeDataPath= path.join(rootDir,'data','homes.json');
-        fs.writeFile(homeDataPath,JSON.stringify(registeredHomes),error=>
-        {
-            console.log("File writing concluded",error);
-        })
+        const homeDataPath = path.join(rootDir, 'data', 'homes.json');
+        fs.readFile(homeDataPath, (err, data) => {
+            let homes = [];
+            if (!err) {
+                try {
+                    homes = JSON.parse(data);
+                } catch (parseErr) {
+                    homes = [];
+                }
+            }
+            homes.push(this);
+            fs.writeFile(homeDataPath, JSON.stringify(homes), error => {
+                console.log("File writing concluded", error);
+            });
+        });
     }
 
-    static fetchAll()
+    static fetchAll(callback)
     {
-        return registeredHomes;
+        const homeDataPath = path.join(rootDir, 'data', 'homes.json');
+        fs.readFile(homeDataPath, (err, data) => {
+            console.log("File read", err, data);
+            let homes = [];
+            if (!err) {
+                try {
+                    homes = JSON.parse(data);
+                } catch (parseErr) {
+                    homes = [];
+                }
+            }
+            callback(homes);
+        });
     }
 }

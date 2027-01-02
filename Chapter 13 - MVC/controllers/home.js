@@ -15,9 +15,8 @@ exports.postAddHome = (req, res, next) =>
   res.render("homeAdded", { pageTitle: "Home Added Successfully" });
 };
 
-exports.getHome=(req,res,next)=>
-{
-  const registeredHomes =Home.fetchAll();
-  console.log(registeredHomes);
-  res.render("home",{registeredHomes:registeredHomes , pageTitle: ' Airbnb Home'});
+exports.getHome = (req, res, next) => {
+  Home.fetchAll(registeredHomes => {
+    res.render("home", { registeredHomes, pageTitle: ' Airbnb Home' });
+  });
 }
